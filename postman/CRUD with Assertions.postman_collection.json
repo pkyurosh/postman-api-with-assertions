@@ -1,0 +1,197 @@
+{
+	"info": {
+		"_postman_id": "f76bb7d0-d66a-4f81-8f17-e453702c9c4e",
+		"name": "CRUD with Assertions",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48487739",
+		"_collection_link": "https://pkyurosh-9334430.postman.co/workspace/Postman-API~bc737808-e482-4bb9-b783-61d43d09bb28/collection/48487739-f76bb7d0-d66a-4f81-8f17-e453702c9c4e?action=share&source=collection_link&creator=48487739"
+	},
+	"item": [
+		{
+			"name": "Create Data",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//Saving the response body in a variable\r",
+							"var jsonData = JSON.parse(responseBody);\r",
+							"pm.environment.set(\"env_id\", jsonData.id);\r",
+							"\r",
+							"// Check if status code is 201\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"//Generating random data for testing\r",
+							"var randomString = Math.random().toString(36).substring(5);\r",
+							"var testName = \"testName\" + randomString;\r",
+							"var testEmail = \"testEmail\"  + randomString+ \"@gmail.com\";\r",
+							"\r",
+							"//Saving the data in environment variables\r",
+							"pm.environment.set(\"env_name\", testName);\r",
+							"pm.environment.set(\"env_email\", testEmail);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n\"jobTitleName\":\"Postman tester\",\r\n\"firstName\":\"{{env_name}}\",\r\n\"lastName\":\"Hanks\",\r\n\"preferredFullName\":\"{{env_name}} Hanks\",\r\n\"employeeCode\":\"E3\",\r\n\"region\":\"CA\",\r\n\"phoneNumber\":\"408-2222222\",\r\n\"emailAddress\":\"{{env_email}}@gmail.com\"\r\n  }"
+				},
+				"url": {
+					"raw": "http://localhost:3000/Employees",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"Employees"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET Resource",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//Check if status code is 200 OK\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"  pm.response.to.have.status(200); \r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n\"jobTitleName\":\"Postman tester\",\r\n\"firstName\":\"Tommy\",\r\n\"lastName\":\"Hanks\",\r\n\"preferredFullName\":\"Tommy Hanks\",\r\n\"employeeCode\":\"E3\",\r\n\"region\":\"CA\",\r\n\"phoneNumber\":\"408-2222222\",\r\n\"emailAddress\":\"tomhanks@gmail.com\"\r\n  }"
+				},
+				"url": {
+					"raw": "http://localhost:3000/Employees/{{env_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"Employees",
+						"{{env_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n\"jobTitleName\":\"Postman testee\",\r\n\"firstName\":\"{{env_name}}\",\r\n\"lastName\":\"Hanks\",\r\n\"preferredFullName\":\"{{env_name}} Hanks\",\r\n\"employeeCode\":\"E6\",\r\n\"region\":\"CA\",\r\n\"phoneNumber\":\"408-2221142222\",\r\n\"emailAddress\":\"{{env_email}}@gmail.com\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/Employees/{{env_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"Employees",
+						"{{env_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Existing record",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n\"jobTitleName\":\"Postman testee\",\r\n\"firstName\":\"{{env_name}}\",\r\n\"lastName\":\"Hanks\",\r\n\"preferredFullName\":\"{{env_name}} Hanks\",\r\n\"employeeCode\":\"E6\",\r\n\"region\":\"California\",\r\n\"phoneNumber\":\"408-21142222\",\r\n\"emailAddress\":\"{{env_email}}@gmail.com\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/Employees/{{env_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"Employees",
+						"{{env_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Record",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n\"jobTitleName\":\"Postman testee\",\r\n\"firstName\":\"{{env_name}}\",\r\n\"lastName\":\"Hanks\",\r\n\"preferredFullName\":\"{{env_name}} Hanks\",\r\n\"employeeCode\":\"E6\",\r\n\"region\":\"California\",\r\n\"phoneNumber\":\"408-21142222\",\r\n\"emailAddress\":\"{{env_email}}@gmail.com\"\r\n  }"
+				},
+				"url": {
+					"raw": "http://localhost:3000/Employees/{{env_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"Employees",
+						"{{env_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
